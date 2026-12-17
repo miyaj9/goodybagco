@@ -205,6 +205,20 @@ nav {
   --project-bg-image: url("images/safevoice-cover.png");
 }
 
+.project-card--harbor {
+  --project-bg-image: url("images/harbor-cover.png?v=2");
+}
+
+.project-card--ios {
+  --project-bg-image: url("images/ios-cover.png?v=4");
+  --project-bg-position: 70% center;
+  min-height: 360px;
+}
+
+.project-card--ios .project-card__content {
+  max-width: min(400px, 42%);
+}
+
 .project-card--doordash {
   --project-bg-image: url("images/doordash-cover.png");
 }
@@ -217,7 +231,10 @@ nav {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--project-bg-image) center / cover no-repeat;
+  background-image: var(--project-bg-image);
+  background-position: var(--project-bg-position, center);
+  background-size: cover;
+  background-repeat: no-repeat;
   opacity: 1;
   z-index: 0;
 }
@@ -364,7 +381,8 @@ nav {
 .skill-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 1.5rem;
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
   font-size: 16px;
@@ -373,8 +391,19 @@ nav {
 
 .skill-row:first-child { border-top: 1px solid var(--border); }
 
-.skill-name { color: var(--text); font-weight: var(--fw-medium); }
-.skill-level { color: var(--muted); font-size: 15px; font-weight: var(--fw-body); }
+.skill-name {
+  color: var(--text);
+  font-weight: var(--fw-medium);
+  flex-shrink: 0;
+  min-width: 5.5rem;
+}
+.skill-level {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: var(--fw-body);
+  text-align: right;
+  line-height: 1.45;
+}
 
 .contact-section {
   padding: 5rem 4rem;
@@ -567,6 +596,11 @@ footer {
   height: 720px;
 }
 
+.prototype-embed--pdf iframe {
+  height: min(85vh, 900px);
+  background: #fff;
+}
+
 .prototype-embed__link {
   margin-top: 0.75rem;
   font-size: var(--text-min);
@@ -588,6 +622,15 @@ footer {
   .project-card__content {
     max-width: 100%;
     background: rgba(252, 251, 249, 0.96);
+  }
+
+  .project-card--ios .project-card__content {
+    max-width: 100%;
+  }
+
+  .project-card--ios {
+    --project-bg-position: center 30%;
+    min-height: 420px;
   }
   .project-card--bg::after {
     background: linear-gradient(
