@@ -275,6 +275,7 @@ export const ALL_PRODUCTS: Product[] = [
       yslFuchsiaSuedePumpsHeelsImg,
     ],
     imageBackground: "#FFFFFF",
+    sold: true,
   },
   {
     id: 11,
