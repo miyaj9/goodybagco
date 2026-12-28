@@ -351,6 +351,7 @@ export const ALL_PRODUCTS: Product[] = [
       dgFloralCapriLabelImg,
     ],
     imageBackground: "#FFFFFF",
+    sold: true,
   },
   {
     id: 14,
